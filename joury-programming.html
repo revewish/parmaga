@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مذاكرة جوري</title>
+<meta name="claude:search" content="موقع مذاكرة لمنهج البرمجة والذكاء الاصطناعي للصف الأول الثانوي، الترم الأول. فيه شرح بالعامية المصرية وتدريبات لكل جزء وامتحان نهائي برقم سري.">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f5f4fc;--card:#fff;--ink:#14122e;--mut:#66638a;--a:#5b3df5;--b:#0fbf9a;--line:#e4e1f4;--hi:#ffe9a8;--ok:#07875f;--no:#d03560;--sh:0 1px 2px #14122e0d,0 12px 32px -12px #2b1d8033;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#08071a;--card:#131130;--ink:#eeecff;--mut:#9c99c4;--a:#8b72ff;--b:#4ff0cb;--line:#27244f;--hi:#5a4700;--ok:#4ff0cb;--no:#ff7a9c;--sh:0 16px 40px -18px #000}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#08071a;--card:#131130;--ink:#eeecff;--mut:#9c99c4;--a:#8b72ff;--b:#4ff0cb;--line:#27244f;--hi:#5a4700;--ok:#4ff0cb;--no:#ff7a9c;--sh:0 16px 40px -18px #000}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.85 'IBM Plex Sans Arabic',sans-serif;background:radial-gradient(90% 45% at 100% 0,#7c5cff2e,transparent),radial-gradient(70% 40% at 0 30%,#2fe6c01c,transparent),var(--bg)}
+main{max-width:640px;margin:auto;padding:16px;position:relative}#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5}
+h1,h2,h3,summary{font-family:Alexandria,'IBM Plex Sans Arabic',sans-serif;line-height:1.5;margin:0}h2{font-size:19px;margin:14px 0 6px}h3{font-size:15px}
+button,input{font:inherit;color:inherit}button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;cursor:pointer;transition:transform .2s,border-color .2s}button:active{transform:scale(.97)}button:focus-visible,summary:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+.hero{display:flex;align-items:center;gap:8px;min-height:190px;padding:18px;border-radius:28px;color:#fff;background:radial-gradient(80% 120% at 0 100%,#1fd9b455,transparent 60%),linear-gradient(145deg,#171044,#3a22a8 60%,#6b45f0);box-shadow:var(--sh),inset 0 1px 0 #ffffff33;overflow:hidden}
+.hero>div{flex:1}.hero h1{font-size:27px;font-weight:800}.say{margin-top:10px;background:#ffffff1a;border:1px solid #ffffff33;border-radius:14px;padding:6px 12px;font-size:13px}
+.rb{width:122px;flex:none;animation:f 4s ease-in-out infinite;cursor:pointer;filter:drop-shadow(0 12px 18px #0008)}@keyframes f{50%{transform:translateY(-8px)}}.rb .eye{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}@keyframes blink{46%,54%{transform:none}50%{transform:scaleY(.1)}}.rb.yay{animation:yay .9s}@keyframes yay{40%{transform:translateY(-20px) scale(1.1) rotate(-8deg)}}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:4px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;margin:12px 0;padding:5px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh)}nav button{border:0;background:none;font-weight:600}nav button.on{background:var(--a);color:#fff}
+.hud{grid-column:1/-1;display:flex;justify-content:space-between;padding:0 12px;font-size:12px;color:var(--mut)}
+.dash{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--sh)}.dash h2{margin:0}.dash p{margin:0;color:var(--mut)}
+.ring{width:76px;height:76px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(var(--card) 58%,transparent 60%),conic-gradient(var(--b) calc(var(--p)*1%),var(--line) 0)}
+.unit{margin:26px 0 8px;display:flex;align-items:baseline;gap:10px}.unit small{color:var(--b);font-weight:700}
+.map{position:relative}.map button{display:flex;gap:14px;align-items:center;width:100%;text-align:start;border:0;background:none;padding:6px 0;position:relative}
+.map button::before{content:'';position:absolute;right:23px;top:0;bottom:0;width:2px;background:var(--line)}.map .num{position:relative;width:48px;height:48px;flex:none;border-radius:16px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-size:22px;box-shadow:var(--sh)}
+.map button>div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:var(--sh)}.map small{color:var(--mut)}
+.map .fin .num{background:var(--b);color:#08071a}.map .next .num{border-color:var(--a);animation:ping 2s infinite}.map .next>div{border-color:var(--a)}@keyframes ping{0%{box-shadow:0 0 0 0 #7c5cffaa}100%{box-shadow:0 0 0 12px #7c5cff00}}
+#v>*,.map>*{animation:rise .5s ease-out both;animation-delay:calc(var(--i,0)*45ms)}@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+details,.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 16px;margin:12px 0;box-shadow:var(--sh)}summary{cursor:pointer;font-size:16px}details[open]{border-color:var(--a)}
+b{color:var(--a)}ul{padding-inline-start:18px;margin:6px 0}
+.rv{display:flex;gap:10px;align-items:flex-start;margin:14px 0;animation:rise .4s}.rv>svg{width:34px;flex:none}.rv>div{min-width:0;flex:1;background:var(--bg);border-radius:4px 18px 18px 18px;padding:8px 14px}.rv small{color:var(--b);font-weight:700}
+.q{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.q.wait{display:none}.q>p{font-weight:600;font-size:16px;margin:0 0 10px}
+.q button{display:block;width:100%;text-align:start;margin:8px 0;padding:12px 16px}.q button:hover{border-color:var(--a)}.q button.on{background:var(--a);color:#fff}.q button.ok{border-color:var(--ok);background:#0fbf9a24;color:var(--ok);font-weight:700}.q button.no{border-color:var(--no);color:var(--no);animation:s .3s 2}@keyframes s{50%{transform:translateX(6px)}}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));transition:width .5s}
+input{width:100%;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--bg);text-align:center;letter-spacing:8px;margin:8px 0}
+.w{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;margin-top:10px;text-align:center}.w input.t{letter-spacing:0}.bits{display:flex;gap:4px;justify-content:center}.w .bits button{padding:8px 0;width:34px}.w .bits .on{background:var(--b);color:#08071a}
+.bit{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:20}.plus{position:fixed;z-index:21;color:var(--b);pointer-events:none}.result h2{font-size:38px;text-align:center}.dots{animation:dt 1s infinite}@keyframes dt{50%{opacity:.25}}
+.lock{text-align:center}.lk{font-size:46px;transition:transform .4s}.dots4{display:flex;justify-content:center;gap:16px;margin:14px 0 20px}.dots4 i{width:16px;height:16px;border-radius:50%;border:2px solid var(--a);transition:.2s}.dots4 i.f{background:var(--a);transform:scale(1.25);box-shadow:0 0 14px var(--a)}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:12px;justify-content:center}.pad button{height:72px;border-radius:50%;font:800 24px Alexandria,sans-serif;transition:transform .12s,background .2s;animation:pop .35s ease-out both}.pad button:nth-child(3n+2){animation-delay:60ms}.pad button:nth-child(3n){animation-delay:120ms}.pad button:active{transform:scale(.86);background:var(--a);color:#fff}
+.lock.bad .dots4{animation:shake .5s}.lock.bad .dots4 i{border-color:#e0446c;background:#e0446c}.lock.win .dots4 i{border-color:var(--b);background:var(--b)}.lock.win .lk{transform:scale(1.6) rotate(-10deg)}
+@keyframes pop{from{opacity:0;transform:scale(.5)}}@keyframes shake{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1><span class="bot">🤖</span> أهلاً يا جوري</h1>
+<nav><button id="t1" class="on" onclick="home()">📚 الشرح</button><button id="t2" onclick="exam()">🏆 الامتحان النهائي</button></nav>
+<div id="v"></div>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>window.FB={apiKey:"AIzaSyB6RrlPHK_VarcYCHO4b3LvwB0vOcVm5hk",authDomain:"programming-database-3c86e.firebaseapp.com",projectId:"programming-database-3c86e",storageBucket:"programming-database-3c86e.firebasestorage.app",messagingSenderId:"798282741599",appId:"1:798282741599:web:4d104ba6cf2e81b6d968ea"};</script>
+<script>
+// سؤال: 'نص|الصح|غلط|غلط' أو '+عبارة صح' / '-عبارة غلط'
+const L=[
+{t:'المعلومات والوسائط',u:'الوحدة ١ - الدرس ١',e:'📡',s:[
+['بيانات ← معلومات ← معرفة',`<ul><li><b>البيانات Data</b>: حقائق خام (أرقام، حروف، رموز) من غير معنى محدد. مثال: «٣٨».</li><li><b>المعلومات Information</b>: بيانات اتعالجت فبقى ليها معنى وتساعدك تاخدي قرار. «حرارتك ٣٨».</li><li><b>المعرفة Knowledge</b>: معلومات اتحللت واتنظمت عشان تحلي مشكلة. «٣٨ يعني سخونية ولازم أتصرف».</li></ul>`,['المعلومات هي بيانات تمت..|معالجتها|حذفها|تخزينها','-المعرفة هي البيانات الخام قبل معالجتها','+البيانات ممكن تكون أرقام أو رموز من غير معنى محدد']],
+['خصائص المعلومات',`<ul><li><b>الاستمرارية Persistence</b>: مبتتمسحش تماماً بعد ما تتعمل.</li><li><b>قابلية التكرار Reproducibility</b>: بتتنسخ بسهولة.</li><li><b>الانتشار Propagation</b>: بتتنقل وتتنشر بسرعة.</li></ul>حيلة للحفظ: <b>بتفضل، بتتنسخ، بتنتشر</b>.`,['إمكانية نسخ المعلومات بسهولة اسمها..|قابلية التكرار|الاستمرارية|الثبات','-المعلومات لا يمكن نسخها بسهولة']],
+['أنواع المعلومات',`<ul><li><b>أولية Primary</b>: من تجربتك أو بحثك المباشر (استبيان، تجربة علمية).</li><li><b>ثانوية Secondary</b>: من طرف تالت (كتب، صحف، تلفزيون).</li></ul>ولازم تتأكدي من دقتها بمقارنتها بمصادر تانية: <b>التحقق المتبادل Cross-checking</b>.`,['نتائج استبيان عملتيه بنفسك تعتبر معلومات..|أولية|ثانوية|مضللة','+الكتب والصحف معلومات ثانوية','مقارنة المعلومة بمصادر تانية اسمها..|التحقق المتبادل|التكرار|الانتشار']],
+['الوسائط والثقافة الإعلامية',`<b>الوسائط Media</b>: وسائل بتنقل المعلومات لعدد من الناس.<ul><li><b>التعبير</b>: نص، صورة، صوت، فيديو.</li><li><b>النقل والإرسال</b>: تلفزيون، راديو، إنترنت.</li><li><b>التسجيل</b>: ورق، USB، DVD، سحابة.</li></ul><b>الثقافة الإعلامية Media Literacy</b>: إنك تفهمي وتفسري معلومات الوسائط بدقة، وتفرقي الصح من الغلط بعقل ناقد.`,['التلفزيون والإنترنت من وسائط..|النقل والإرسال|التسجيل|التعبير','الصور والنصوص من وسائط..|التعبير|النقل|التسجيل','+وسائط التسجيل بتخزن المعلومات','فهم وتفسير معلومات الوسائط بدقة اسمه..|الثقافة الإعلامية|الذكاء الاصطناعي|التفكير الحاسوبي']]]},
+{t:'أخلاقيات المعلومات',u:'الوحدة ١ - الدرس ٢',e:'🤝',s:[
+['يعني إيه؟',`<b>Information Ethics</b>: المفاهيم والتوجهات الأساسية للقيام بأنشطة مناسبة في <b>مجتمع المعلومات</b>، سواء فيه قوانين بتنظمها أو لأ. يعني تتصرفي صح ومسؤول حتى لو مفيش رقيب.`,['أخلاقيات المعلومات هدفها أنشطة مناسبة في..|مجتمع المعلومات|المكتب|المنزل','+أخلاقيات المعلومات مطلوبة سواء وجدت قوانين أم لا']],
+['قبل ما تنشري',`<ul><li>اللي بيتنشر <b>صعب يختفي تماماً</b>، فكري الأول.</li><li>متشاركيش صور أو فيديوهات غيرك من غير إذن، ولا حاجة ليها حقوق مؤلف Copyright.</li><li>متسربيش معلومات شخصية ومتدخليش على خصوصية حد.</li><li>لا تعليقات مسيئة ولا تشهير ولا <b>تنمر إلكتروني Cyber Bullying</b>.</li></ul>`,['-ينفع تنشري صور غيرك من غير إذن لو صفحته عامة','من السلوك غير الأخلاقي..|التنمر الإلكتروني|احترام الخصوصية|التحقق من المصدر']],
+['العلامة الجغرافية والشائعات',`<b>Geotagging</b>: خطوط الطول والعرض المتخزنة جوه الصورة أو الفيديو. خطرها إنها تكشف مكان بيتك، فاقفلي تحديد الموقع في الكاميرا.<br><b>المعلومات المضللة Disinformation</b>: معلومات كاذبة بتتنشر <b>عمداً</b> للتضليل أو الأذى. ومعاها <b>الشائعات Rumors</b> اللي ملهاش أساس. اتأكدي من المصدر الأول.`,['العلامة الجغرافية فيها معلومات عن..|الموقع الجغرافي|درجة الحرارة|نوع الهاتف','-المعلومات المضللة معلومات صحيحة هدفها التوعية']],
+['مشاكل الموبايل والسوشيال',`<b>Social Media</b>: منصات للتواصل وتبادل المعلومات (فيسبوك، إنستجرام، تيك توك، X).<ul><li><b>إدمان الإنترنت</b>: استخدام مفرط يأثر على الدراسة والشغل والعلاقات.</li><li><b>الموبايل وإنتي ماشية</b>: تشتيت وحوادث.</li><li><b>الجريمة الإلكترونية Cybercrime</b>: اختراق، سرقة، احتيال، فيروسات.</li><li><b>انتحال الشخصية Identity Theft</b>: حد يتقمص هوية شخص أو مؤسسة عشان يسرق بيانات أو فلوس.</li><li><b>تسريب المعلومات</b>: كشف بيانات سرية لطرف تالت من غير تصريح، بسبب إهمال أو اختراق. الحل: باسورد قوي.</li></ul>`,['تقمص هوية شخص لسرقة حساباته اسمه..|انتحال الشخصية|إدمان الإنترنت|التنمر','تسريب المعلومات يعني .. البيانات الخاصة لطرف ثالث|الكشف عن|حماية|إخفاء','-استخدام الهاتف أثناء المشي آمن تماماً','+من الجرائم الإلكترونية سرقة البيانات ونشر الفيروسات']]]},
+{t:'البيانات الشخصية',u:'الوحدة ٢ - الدرس ١',e:'🪪',s:[
+['التعريف والأنواع',`<b>البيانات الشخصية</b>: أي معلومة عن شخص طبيعي تحدده <b>بشكل مباشر أو غير مباشر</b> (بربطها ببيانات تانية).<ul><li><b>أساسية</b>: اسم، عنوان، تاريخ ميلاد، نوع. (ومن الأمثلة كمان: موبايل، إيميل، صورة، صوت)</li><li><b>أرقام هوية</b>: الرقم القومي، جواز السفر، رخصة القيادة.</li><li><b>حساسة</b> (ممكن تعمل تمييز أو ضرر): العرق، الدين، الآراء السياسية، النقابة، الصحة والجينات والنفسية، الاقتصاد، السجل الجنائي، البصمة وقزحية العين.</li></ul>`,['بصمة الإصبع من البيانات..|الحساسة|الأساسية|العامة','رقم جواز السفر من..|أرقام الهوية|البيانات الأساسية|البيانات الحساسة','-رقم الهاتف والعنوان من البيانات الحساسة']],
+['القانون والاستثناءات',`قانون حماية البيانات الشخصية بيحدد قواعد <b>الجمع والمعالجة والتخزين والنقل</b>. الأصل: مفيش حاجة من دي من غير <b>موافقة صريحة</b> من صاحب البيانات.<br>الاستثناءات:<ul><li>بناءً على قانون أو لائحة.</li><li>الأمن القومي أو المصلحة العامة.</li><li>حماية حياة الشخص أو صحته أو ممتلكاته.</li><li>حكم قضائي أو طلب جهة تحقيق.</li><li>استكمال عقد معاه أو حماية حقوقه.</li></ul>`,['ينفع تقديم البيانات بدون إذن في حالة..|تنفيذ حكم قضائي|الدعاية التجارية|الرغبة في الشهرة','+الأمن القومي من الاستثناءات']],
+['الخصوصية والصورة والدعاية',`<ul><li><b>الخصوصية</b>: حق دستوري (المادة ٥٧ من الدستور المصري) وأوسع من حماية البيانات لأنه يشمل كل حياتك الخاصة.</li><li><b>حق الصورة</b>: تمنعي غيرك يصورك أو يستخدم صورتك من غير إذنك. قانون الملكية الفكرية بيمنع نشرها إلا بموافقة كل اللي فيها.</li><li><b>حق الدعاية</b>: يحمي المصالح الاقتصادية للمشاهير، اسمهم وصورتهم مبيتستخدموش تجارياً إلا بإذنهم.</li></ul>`,['حق منع الغير من تصويرك اسمه..|حق الصورة|حق الدعاية|الملكية الصناعية','الخصوصية منصوص عليها في المادة..|٥٧|٥٠|٧٥','+حق الدعاية يحمي المصالح الاقتصادية للمشاهير']],
+['الشركات',`<ul><li><b>سياسة الخصوصية</b>: بتوضح إزاي الشركة تجمع وتعالج وتحمي بياناتك، وهي التزام قانوني وأخلاقي.</li><li><b>ترخيص مركز حماية البيانات الشخصية</b>: يأكد إن الشركة ملتزمة بالقانون.</li><li><b>الموافقة المسبقة</b>: مفيش جمع ولا خدمة قبل ما توافقي.</li><li><b>الاعتراض</b>: الشركة تكمل المعالجة <b>لحد ما</b> تعترضي صراحة أو تطلبي الوقف.</li></ul>الفرق: الأولى «وافقي الأول»، والتانية «هنكمل لحد ما تقولي لأ».`,['النظام اللي يشترط موافقتك قبل الجمع هو..|الموافقة المسبقة|الاعتراض|الدعاية','النظام اللي يخليكي توقفي المعالجة هو..|الاعتراض|الترخيص|الشكلية','-يمكن للشركات استخدام البيانات بدون سياسة خصوصية']]]},
+{t:'حقوق الملكية الفكرية',u:'الوحدة ٢ - الدرس ٢',e:'💡',s:[
+['الفكرة العامة',`حقوق بتحمي <b>نتاج الإبداع الفكري</b> الأدبي والفني والعلمي والتجاري، وهدفها تشجع الابتكار وتدي صاحبه حقوق قانونية واقتصادية. نوعين: <b>حقوق المؤلف والمجاورة</b>، و<b>الملكية الصناعية</b>.`,['-الملكية الفكرية تشمل براءات الاختراع والعلامات التجارية فقط','الملكية الفكرية تشجع على..|الإبداع والابتكار|الاحتكار|التقليد']],
+['الملكية الصناعية',`لازم <b>تسجيل</b> (مبدأ <b>الشكلية</b>). وتشمل كمان الأسماء التجارية والمؤشرات الجغرافية والحماية من المنافسة غير المشروعة.<ul><li><b>براءة الاختراع</b>: اختراع تقني جديد قابل للتطبيق الصناعي. <b>٢٠ سنة</b> من التقديم.</li><li><b>نموذج المنفعة</b>: تحسين أو حل بسيط. <b>٧ سنين</b>.</li><li><b>الرسوم والنماذج الصناعية</b>: شكل المنتج وخطوطه وألوانه. <b>١٠ سنين</b> وتتجدد مرة لمدة ٥.</li><li><b>العلامة التجارية</b>: اسم أو رمز أو لون أو شعار يميز المنتج أو الخدمة. <b>١٠ سنين</b> من التسجيل وتتجدد.</li></ul>`,['مدة براءة الاختراع..|٢٠ سنة|١٠ سنوات|٧ سنوات','مدة نموذج المنفعة..|٧ سنوات|٢٠ سنة|١٠ سنوات','شكل المنتج وألوانه تحميه..|الرسوم والنماذج الصناعية|براءة الاختراع|حقوق المؤلف','-الملكية الصناعية لا تحتاج تسجيل']],
+['حقوق المؤلف',`بتحمي الروايات والأفلام واللوحات والصور والموسيقى <b>وبرامج الكمبيوتر</b>. مبدأ <b>عدم الشكلية</b>: الحق بيتولد لحظة إنشاء العمل من غير تسجيل، محترف أو هاوي أو قاصر.<ul><li><b>معنوية</b>: نسب العمل ليكي، ومنع تشويهه أو تعديله.</li><li><b>مالية</b>: النسخ والتوزيع والترجمة والأداء العلني والنشر الرقمي.</li></ul>`,['حقوق المؤلف تكتسب..|بمجرد إنشاء العمل|بعد التسجيل|بعد عام','حق نسب العمل لصاحبه من الحقوق..|المعنوية|المالية|المجاورة','-برامج الكمبيوتر لا تشملها حقوق المؤلف']],
+['المجاورة والمدة والانتهاك',`<b>الحقوق المجاورة</b>: للمؤدين (ممثلين ومطربين ومخرجين حسب المذكرة) ومنتجي التسجيلات وهيئات البث.<br><b>المدة</b>: عمر المؤلف + <b>٥٠ سنة</b> بعد وفاته، وبعدها يبقى <b>ملك عام Public Domain</b>.<br><b>الانتهاك</b>: نسخ أو نشر أو عرض أو توزيع من غير إذن، أو استخدام صور وموسيقى وبرامج محمية في موقعك.`,['مدة حقوق المؤلف: عمره +|٥٠ سنة بعد وفاته|٢٠ سنة|٧٠ سنة','-الحقوق المجاورة للمؤلفين فقط','+النسخ بدون إذن انتهاك لحقوق النشر']]]},
+{t:'استخدام المعلومات والإفصاح',u:'الوحدة ٢ - الدرس ٣',e:'©️',s:[
+['الغرض والاستثناءات',`الغرض: <b>توازن</b> بين حماية المبدع و<b>الاستخدام العادل Fair Use</b>، عشان الثقافة والعلم يتطوروا.<br>ينفع من غير إذن (بشكل محدود وبدون ضرر):<ul><li>نسخ للاستخدام الشخصي.</li><li>الاستخدام في المؤسسات التعليمية.</li><li>عروض غير ربحية (تعليمية أو خيرية).</li></ul>`,['من المسموح بدون إذن..|الاستخدام في التعليم|النسخ التجاري|النشر على الإنترنت','-يجوز نسخ عمل كامل لمشروع تجاري بدون إذن']],
+['الاقتباس',`استخدام <b>جزء</b> من عمل غيرك جوه عمل جديد ليكي. شروطه ٦:<ul><li>شغلك هو الأساس والمقتبس تابع.</li><li>فيه ضرورة واضحة.</li><li>ميضرش مصالح المؤلف المشروعة.</li><li>متميز بعلامتي تنصيص.</li><li>تذكري المصدر والمؤلف.</li><li><b>متغيريش فيه حاجة</b>.</li></ul>`,['في الاقتباس لازم المادة المقتبسة تكون..|مميزة بوضوح ومذكور مصدرها|مدمجة في النص|قابلة للتعديل','-يمكن تعديل المقتبس ليناسب أسلوبك']],
+['المشاع الإبداعي CC',`ترخيص مرن يعرّف الناس إيه المسموح وإيه الممنوع:<ul><li>👤 <b>BY</b>: اذكري اسم المؤلف والعمل.</li><li>🚫💰 <b>NC</b>: غير تجاري.</li><li>🟰 <b>ND</b>: من غير أي تعديل.</li><li>🔄 <b>SA</b>: لو عدلتي، انشري بنفس الترخيص.</li></ul>`,['الترخيص اللي يشترط ذكر المؤلف..|BY|NC|ND|SA','الترخيص اللي يمنع التجارة..|NC|BY|ND|SA','الترخيص اللي يمنع التعديل..|ND|SA|BY|NC','الترخيص اللي يلزم بنفس الشروط..|SA|ND|NC|BY','+المشاع الإبداعي يشجع المشاركة المنضبطة']]]}];
+const X=['خصيصة صعوبة محو المعلومة تماماً..|الاستمرارية|الانتشار|التكرار','الورق والـ USB من وسائط..|التسجيل|النقل|التعبير','+المعلومات المنشورة على الإنترنت يصعب إزالتها','+الالتزام بأخلاقيات المعلومات يعزز الثقة','الديانة والآراء السياسية بيانات..|حساسة|أساسية|أرقام هوية','-حماية البيانات أوسع من حق الخصوصية','العلامة التجارية مدتها..|١٠ سنوات قابلة للتجديد|٢٠ سنة|٥٠ سنة','-الأعمال تدخل الملك العام بعد ٥٠ سنة من النشر','المبدأ اللي يشترط التسجيل..|الشكلية|عدم الشكلية|الاستخدام العادل','+يمنع تغيير المادة المقتبسة'];
+const $=id=>document.getElementById(id),mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+let done={};try{done=JSON.parse(localStorage.jq||'{}')}catch(e){}
+const tab=n=>{$('t1').className=n==1?'on':'';$('t2').className=n==2?'on':'';$('v').innerHTML='';scrollTo(0,0)};
+function quiz(box,s,cb){
+ const d=document.createElement('div');d.className='q';d.dir='ltr';d.s=s;let q,o,c;
+ if('+-'.includes(s[0])){q='True or False: '+s.slice(1);o=['True ✓','False ✗'];c=o[s[0]=='+'?0:1]}else{[q,...o]=s.split('|');c=o[0];o=mix(o)}
+ d.innerHTML='<p></p>';d.firstChild.textContent=q;d.c=c;
+ o.forEach(x=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>cb(b,x==c,d,c,q);d.append(b)});box.append(d)}
+const UN={'١':'ما هي المعلومات','٢':'القوانين والحقوق','٣':'أمن المعلومات','٦':'تصميم المعلومات','٧':'الكمبيوتر'};
+const order=()=>{const o=[...L.keys()],j=o.indexOf(19);if(j>-1){o.splice(j,1);o.splice(8,0,19)}return o};
+function home(){tab(1);const n=L.filter((_,i)=>done[i]).length,p=Math.round(n/L.length*100),O=order(),nx=O.find(i=>!done[i]);
+ let h=`<div class="dash"><div class="ring" style="--p:${p}"><strong>${p}%</strong></div><div><h2>رحلتك</h2><p>${n} من ${L.length} درس. ابدئي من أي مكان.</p></div></div><div class="map">`;
+ O.forEach((i,z)=>{const l=L[i];const u=l.u.split(' - ')[0],k=u.slice(-1);if(!z||L[O[z-1]].u.split(' - ')[0]!=u)h+=`<div class="unit"><small>${u}</small><h3>${UN[k]}</h3></div>`;
+  h+=`<button class="${done[i]?'fin':i==nx?'next':''}" onclick="lesson(${i})"><span class="num">${done[i]?'✓':l.e}</span><div><h3>${l.t}</h3><small>${l.u.split(' - ')[1]}</small></div></button>`});
+ $('v').innerHTML=h+'</div>'}
+function lesson(i){tab(1);const l=L[i],v=$('v');let left=l.s.reduce((a,s)=>a+s[2].length,0);
+ v.innerHTML=`<button onclick="home()">رجوع للدروس</button><h2>${l.e} ${l.t}</h2><p>افتحي كل جزء، ذاكريه، وحلي أسئلته.</p>`;
+ l.s.forEach((s,k)=>{const d=document.createElement('details');d.open=!k;d.innerHTML=`<summary>${s[0]}</summary><div>${s[1]}</div>`;
+  s[2].forEach(q=>quiz(d.lastChild,q,(b,ok,w)=>{if(!ok){b.className='no';return}if(w.dataset.d)return;w.dataset.d=1;b.className='ok';b.textContent+=' 🎉 برافو';
+   if(!--left){done[i]=1;try{localStorage.jq=JSON.stringify(done)}catch(e){}v.insertAdjacentHTML('beforeend','<div class="box"><h3>⭐ خلصتي الدرس!</h3></div>')}}));v.append(d)});
+ const O=order(),after=O[O.indexOf(i)+1];const nx=document.createElement('button');nx.textContent=after!==undefined?'الدرس اللي بعده':'رجوع للدروس';nx.onclick=()=>after!==undefined?lesson(after):home();v.append(nx)}
+let open=false;
+function menu(){$('v').innerHTML='<div class="box"><h2>اختاري الامتحان</h2><button onclick="start(30)">سريع: ٣٠ سؤال</button> <button onclick="start()">كامل: المنهج كله</button></div>'}
+function exam(){tab(2);if(open)return menu();
+ $('v').innerHTML='<div class="box lock"><div class="lk">🔒</div><h2>الامتحان مقفول</h2><p id="m" aria-live="polite">اكتبي الرقم السري</p><div class="dots4" dir="ltr"><i></i><i></i><i></i><i></i></div><div class="pad" dir="ltr">'+[1,2,3,4,5,6,7,8,9,'C',0,'⌫'].map(k=>'<button type="button" data-k="'+k+'">'+k+'</button>').join('')+'</div></div>';
+ const box=$('v').firstChild,dots=[...box.querySelectorAll('.dots4 i')];let code='',busy=false;
+ box.querySelector('.pad').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;const k=b.dataset.k;
+  code=k=='C'?'':k=='⌫'?code.slice(0,-1):(code+k).slice(0,4);dots.forEach((d,i)=>d.classList.toggle('f',i<code.length));$('m').textContent='اكتبي الرقم السري';
+  if(code.length<4)return;busy=true;const ok=code=='8888';box.classList.add(ok?'win':'bad');$('m').textContent=ok?'اتفتح ✨':'الرقم غلط';if(ok)box.querySelector('.lk').textContent='🔓';
+  setTimeout(()=>{if(ok){open=true;if(box.isConnected)exam();return}box.classList.remove('bad');code='';busy=false;dots.forEach(d=>d.classList.remove('f'))},ok?900:600)}}
+function start(n){const v=$('v'),all=[];L.forEach(l=>l.s.forEach(s=>s[2].forEach(q=>all.push([q,l.t]))));X.forEach(q=>all.push([q,'أسئلة شاملة']));
+ const ans=[];v.innerHTML=`<h2>🏆 الامتحان (${Math.min(n||all.length,all.length)} سؤال)</h2><p>النتيجة والتصحيح بيظهروا بعد التسليم.</p>`;
+ mix(all).slice(0,n||all.length).forEach(([s,t],k)=>{quiz(v,s,(b,ok)=>{const w=b.parentNode;[...w.querySelectorAll('button')].forEach(x=>x.className='');b.className='on';ans[k]={ok}});v.lastChild.t=t});
+ const qs=[...v.querySelectorAll('.q')],end=document.createElement('button');end.textContent='سلّمي الامتحان';let warned;
+ end.onclick=()=>{const miss=qs.length-ans.filter(Boolean).length;
+  if(miss&&!warned){warned=1;end.textContent=`لسه ${miss} سؤال. دوسي تاني للتسليم`;return}
+  const r=qs.map((e,k)=>({ok:!!(ans[k]&&ans[k].ok),c:e.c,t:e.t})),g=r.filter(x=>x.ok).length,p=Math.round(g/r.length*100);
+  qs.forEach((e,k)=>{e.querySelectorAll('button').forEach(b=>{b.disabled=true});e.insertAdjacentHTML('beforeend',r[k].ok?'<p>✅ صح</p>':`<p>❌ ${ans[k]?'غلط':'متحلش'}، الصح: ${e.c}</p>`);if(!r[k].ok)e.append(talk(E[e.s]||''))});
+  const by={};r.forEach(x=>{if(x.t&&!x.ok)by[x.t]=(by[x.t]||0)+1});
+  window.trackExam&&trackExam(g,r.length,qs.map((e,k)=>r[k].ok?null:{q:qText(e.s),a:e.querySelector('button.on')?.textContent||'متحلش',c:e.c}).filter(Boolean));end.remove();v.insertAdjacentHTML('afterbegin',`<div class="box"><h2>${g} من ${r.length} (${p}%)</h2><div class="bar"><i style="width:${p}%"></i></div><p>${p>=85?'مستوى قوي 👏':p>=60?'ناجحة، بس محتاجة مراجعة':'لسه محتاجة تذاكري تاني'}</p><ul>${Object.entries(by).map(([t,n])=>`<li>${t}: ${n} غلط</li>`).join('')}</ul><button onclick="menu()">امتحان جديد</button></div>`);scrollTo(0,0)};
+ v.append(end);scrollTo(0,0)}
+const H=x=>`<bdi dir="ltr">${x}</bdi>`,N=(u,n,e,t,s)=>L.push({u:`الوحدة ${u} - الدرس ${n}`,e,t,s});
+N('٣','١','🛡️','أمن المعلومات وتهديداته',[
+['العناصر التلاتة','<b>أمن المعلومات</b>: إدارة المعلومات صح والحفاظ عليها.<ul><li><b>السرية Confidentiality</b>: المصرح لهم بس يوصلوا.</li><li><b>السلامة Integrity</b>: متتعدلش ولا تتمسح.</li><li><b>التوافرية Availability</b>: موجودة وقت الحاجة.</li></ul>',['موقع المدرسة وقع يوم كامل، اتضرب..|التوافرية|السرية|السلامة','حد غير درجتك، اتضربت..|السلامة|التوافرية|المصادقة','+السرية يعني المصرح لهم فقط يوصلوا للمعلومة']],
+['البرمجيات الخبيثة والاختراق','<b>Malware</b>: اسم عام للبرامج الضارة.<ul><li><b>فيروس</b>: برنامج يأذي عن قصد ويدمر بيانات أو برامج.</li><li><b>دودة Worm</b>: بتنسخ نفسها وتنتشر.</li><li><b>حصان طروادة</b>: متنكر في برنامج سليم.</li><li><b>تجسس Spyware</b>: يجمع بياناتك ويبعتها.</li><li><b>فدية Ransomware</b>: يقفل ملفاتك ويطلب فلوس.</li></ul><b>الاختراق Cracking</b> و<b>الوصول غير المصرح</b>: دخول غير قانوني للسرقة أو العبث.',['برنامج متنكر كبرنامج سليم..|حصان طروادة|الدودة|برنامج الفدية','برنامج يقفل ملفاتك ويطلب فلوس..|Ransomware|Spyware|Worm','+الدودة تنسخ نفسها وتنتشر']]]);
+N('٣','٢','🔑','كلمات المرور والمصادقة',[
+['الباسورد القوي','طويل، فيه حروف كبيرة وصغيرة وأرقام ورموز، من غير بياناتك، ومتكرروش. و<b>OTP</b> بينفع مرة واحدة. جربي:<div data-w="pass"></div>',['أقوى كلمة مرور..|T7#qLm2!vR9z|1234567890|jouri2010','+كلمة المرور لمرة واحدة تستخدم مرة واحدة']],
+['المصادقة والحماية','<b>المصادقة</b>: التأكد إنك إنتي. أنواعها: <b>معرفة</b> (باسورد وPIN)، <b>حيازة</b> (كارت أو كود SMS)، <b>بيومترية</b> (بصمة وقزحية).<br><b>ثنائية العوامل</b>: نوعين مختلفين. <b>خطوتين</b>: خطوتين من نفس النوع.<br><b>التحكم في الوصول</b>: ناس محددة بس. <b>جدار الحماية Firewall</b>: يمنع الدخول من بره والتسريب من جوه. <b>الثغرة</b>: نقطة ضعف تتقفل بالتحديث.',['كارت البنك + الرقم السري..|مصادقة ثنائية العوامل|خطوتين من نفس النوع|بيومترية','البصمة مصادقة..|بيومترية|بالمعرفة|بالحيازة','الثغرة الأمنية تتقفل بـ..|التحديث|مشاركة الباسورد|إيقاف الجدار']]]);
+N('٣','٣','🎣','النصب والهندسة الاجتماعية',[
+['الاحتيال','<ul><li><b>التصيد Phishing</b>: موقع أو رسالة مزيفة من «بنك» تسرق بياناتك.</li><li><b>احتيال النقرة الواحدة</b>: تدوسي لينك يقولك اتعاقدتي وادفعي.</li><li><b>الفاتورة الاحتيالية</b>: فلوس على خدمة مأخدتيهاش.</li><li><b>Skimming</b>: سحب بيانات الكارت لعمل كارت مزور.</li></ul>',['إيميل شبه البنك يطلب رقمك السري..|Phishing|Skimming|Firewall','سحب بيانات الكارت لعمل نسخة..|Skimming|التصيد|التشفير']],
+['الهندسة الاجتماعية والسياسة','استغلال <b>نفسية الإنسان وإهماله</b> مش الجهاز: <b>انتحال شخصية</b>، <b>Shoulder surfing</b> (البص عليكي وإنتي بتكتبي)، <b>Dumpster diving</b> (التدوير في الزبالة).<br><b>سياسة أمن المعلومات</b>: قواعد المنظمة، وأعلى مستوى فيها <b>السياسة الأساسية</b>.',['حد بيبص على إيدك وإنتي بتكتبي الباسورد..|Shoulder surfing|Dumpster diving|Phishing','+البحث في المهملات من الهندسة الاجتماعية','أعلى مستوى في سياسة أمن المعلومات..|السياسة الأساسية|كلمة المرور|جدار الحماية']]]);
+N('٦','١','🌡️','التناظري والرقمي',[
+['الفرق','<b>Analog</b>: كمية بتتغير باستمرار (ترمومتر زئبق). <b>Digital</b>: خطوات منفصلة بأرقام (ساعة رقمية).<br><b>A/D</b> تحويل لرقمي (رقمنة)، و<b>D/A</b> العكس. الرقمي سهل نسخه ومعالجته.',['ترمومتر الزئبق تمثيل..|تناظري|رقمي|ثنائي','التحويل من تناظري لرقمي..|A/D|D/A|GUI']]]);
+N('٦','٢','💻','النظام الثنائي وكمية البيانات',[
+['البت والبايت',`<b>Bit</b> أصغر وحدة (0 أو 1). <b>Byte</b> = 8 bit. و n بت = ${H('2ⁿ')} احتمال.<br>KB = 1024 B، وMB = 1024 KB، وبعدها GB ثم TB.`,['البايت فيه كام بت؟|8|4|16','3 بت يمثلوا كام قيمة؟|8|6|9','\u20661 KB\u2069 يساوي..|1024 B|1000 bit|8 B']],
+['التحويل',`كل خانة ليها وزن: 128، 64، 32، 16، 8، 4، 2، 1. اجمعي أوزان الآحاد. ${H('1101 = 8+4+1 = 13')}. دوسي على البتات:<div data-w="bits"></div>`,['\u20661101\u2069 الثنائي بالعشري..|13|11|14','العدد 10 بالثنائي..|1010|1001|1100']]]);
+N('٦','٣','🔢','النظام السادس عشر',[
+['من 0 لـ F',`رموزه 0–9 وA–F (A=10 لحد F=15). كل <b>٤ بت = خانة واحدة</b>: ${H('1111 = F')} و ${H('0010 1111 = 2F = 47')}.<div data-w="bits"></div>`,['رموز السادس عشر..|0–9 و A–F|0–7 فقط|0 و 1','\u20661010\u2069 بالسادس عشر..|A|B|C','\u20662F\u2069 بالعشري..|47|32|215']]]);
+N('٦','٤','🔤','تمثيل الحروف',[
+['الأكواد','<b>Character code</b>: رقم لكل حرف. <b>ASCII</b>: إنجليزي وأرقام ورموز (A = 65). <b>Unicode</b>: كل لغات العالم (UTF-8 وUTF-16).<br><b>Encoding</b> ترميز، <b>Decoding</b> فك. لو مش متطابقين تظهر رموز غريبة. <b>Font</b> شكل الحرف.<div data-w="char"></div>',['اللي يجمع حروف كل اللغات..|Unicode|ASCII|Pixel','ظهور رموز غريبة سببه..|عدم تطابق الترميز وفكه|صغر الخط|ضغط الصورة']]]);
+N('٦','٥','➕','الجمع والطرح الثنائي',[
+['القواعد',`<b>الجمع</b>: ${H('0+0=0، 0+1=1، 1+1=10')} (اكتبي 0 ورحلي 1).<br><b>الطرح</b>: لو 0 ناقص 1 استلفي من اللي قبله فتبقى 2.<br>مثال: ${H('101 + 011 = 1000')} و ${H('1010 − 0011 = 0111')}.`,['\u20661 + 1\u2069 بالثنائي..|10|2|11','\u2066101 + 011\u2069 =|1000|111|1010','\u20661010 − 0011\u2069 =|0111|1000|0101']]]);
+N('٦','٦','🔄','المكملات',[
+['الطرح بالجمع',`<b>مكمل 9</b>: اطرحي كل خانة من 9. <b>مكمل 10</b> = مكمل 9 + 1 (مكمل 71 هو 29).<br><b>مكمل الآحاد</b>: اقلبي البتات. <b>مكمل الاثنين</b>: اقلبي وزودي 1: ${H('0101 → 1010 → 1011')}.<br>للطرح: اجمعي مكمل المطروح وشيلي الترحيل الزيادة (لو الناتج موجب).`,['مكمل 10 للعدد 71..|29|28|39','مكمل الاثنين لـ \u20660101\u2069..|1011|1010|0110','+مكمل الآحاد هو قلب كل بت']]]);
+N('٦','٨','🖼️','رقمنة الصور',[
+['البكسل والدقة','<b>Pixel</b> أصغر وحدة. <b>Resolution</b> دقة بوحدة dpi. <b>التدرج</b>: مستويات اللون.<br><b>Raster</b> شبكة بكسلات وتتكسر بالتكبير (Jaggies). <b>Vector</b> إحداثيات وخطوط ومتتكسرش.',['أصغر وحدة في الصورة..|البكسل|البايت|الإطار','+الصورة المتجهة لا تتكسر عند التكبير']],
+['الألوان والحجم',`<b>RGB</b> جمعي (شاشات)، <b>CMY</b> طرحي (طابعات). <b>24 bit</b> = 8 لكل لون ≈ 16.7 مليون لون.<br>الحجم بالبايت = ${H('عرض × طول × عمق اللون ÷ 8')}. صورة 100×100 بعمق 24 = 30000 B.`,['الشاشات تستخدم..|RGB|CMY|dpi','حجم صورة 100×100 بعمق 24 بت..|30000 B|240000 B|10000 B']]]);
+N('٦','١٠','🎨','تصميم المعلومات',[
+['توصيل الرسالة','تنظيم المعلومات حسب الهدف.<ul><li><b>التجريد</b>: طلعي المهم ببساطة.</li><li><b>Pictogram</b>: رمز مصور بدون كلام.</li><li><b>التصور Visualization</b>: جداول ورسوم.</li><li><b>الهيكلة</b>: ترتيب حسب العلاقات والمستويات.</li></ul>',['رمز ينقل معلومة من غير كلام..|Pictogram|CUI|dpi','تمثيل البيانات برسوم بيانية..|التصور|التجريد|الترميز']],
+['الواجهات','<b>CUI</b> أوامر مكتوبة، <b>GUI</b> أيقونات وأزرار. <b>UI</b> وسيلة التعامل، <b>UX</b> خبرتك وإنتي بتستخدمي. <b>Signifier</b> إشارة تدفعك لفعل. <b>التصميم الشامل</b> للجميع، و<b>إمكانية الوصول</b> سهولة وصول أكبر عدد.',['الأوامر المكتوبة بالكيبورد..|CUI|GUI|UX','التصميم اللي يناسب الجميع..|التصميم الشامل|التجريد|الهيكلة']]]);
+N('٧','١','🖥️','بنية الكمبيوتر',[
+['المعالج والذاكرة','<b>Hardware</b> الأجزاء الملموسة. <b>CPU</b> = التحكم + الحساب والمنطق.<ul><li><b>RAM</b> رئيسية تتمسح بقطع الكهرباء.</li><li><b>ROM</b> ثابتة فيها تعليمات التشغيل.</li><li><b>Cache</b> صغيرة سريعة جدا.</li><li><b>ثانوية</b>: HDD وSSD وUSB.</li></ul>',['المعالج يتكون من..|التحكم والحساب والمنطق|RAM و ROM|الشاشة والكيبورد','ذاكرة تتمسح عند قطع الكهرباء..|RAM|ROM|SSD']],
+['التوصيل','<b>Motherboard</b> تربط المكونات، <b>Bus</b> ينقل البيانات، <b>Interface</b> وسيط مع الأجهزة الطرفية. <b>HDMI</b> صورة وصوت، <b>Ethernet</b> شبكة سلكية.',['ينقل الصورة والصوت في كابل واحد..|HDMI|Ethernet|Bus','+اللوحة الأم تربط مكونات الكمبيوتر']]]);
+N('٧','٢','💿','برامج الكمبيوتر',[
+['أنواع البرامج','<b>برمجيات النظام</b> ومنها <b>OS</b> (المهام والذاكرة والملفات). <b>تطبيقية</b> لمهمة معينة. <b>Driver</b> يشغل الأجهزة. <b>Utility</b> صيانة وحماية. <b>مفتوحة المصدر</b> كودها متاح (Linux) عكس المغلقة.',['Linux برنامج..|مفتوح المصدر|مغلق المصدر|تطبيقي','يتحكم في الاتصال بجهاز متوصل..|Driver|Font|Cache']],
+['لغات البرمجة','<b>لغة الآلة</b> 0 و1. <b>عالية المستوى</b> زي Python. <b>Compiler</b> يترجم الكل قبل التشغيل، <b>Interpreter</b> سطر بسطر.',['يترجم وينفذ سطر بسطر..|Interpreter|Compiler|Driver','+المعالج يفهم لغة الآلة مباشرة']]]);
+N('٧','٣','⚡','الدوائر المنطقية',[
+['البوابات','1 صح و0 غلط. <b>AND</b>: 1 لو الاتنين 1. <b>OR</b>: 1 لو واحد على الأقل. <b>NOT</b>: العكس. <b>جدول الصواب</b> فيه كل الاحتمالات. جربي:<div data-w="gate"></div>',['\u20661 AND 0\u2069 =|0|1|10','\u20661 OR 0\u2069 =|1|0|10','\u2066NOT 1\u2069 =|0|1|2']],
+['دوائر الجمع','<b>نصف الجامع</b>: يجمع 2 بت ويطلع S (1 لو مختلفين) وC (زي AND). <b>الجامع الكامل</b> يحسب كمان المنقول من الخانة اللي قبله.',['نصف الجامع مع 1 و 1 يطلع..|S=0 و C=1|S=1 و C=0|S=1 و C=1','+الجامع الكامل يحسب المنقول من الخانة الأدنى']]]);
+
+// لكل درس: تعريفات، ثم مجموعة أسئلة لكل جزء (بينهم سطر فاضي)
+const EN=[
+`Data: facts represented by numbers, characters or symbols.|Information: has meaning or value and supports decisions.|Knowledge: analyzed, systematized information for problem-solving.|Cross-checking: comparing information with other sources.
+
+
+
+
+
+
+
+`,
+`Information ethics: concepts and attitudes for appropriate activities in the information society.|Geotag: latitude and longitude embedded in photos.|Identity theft: pretending to be someone to steal IDs or passwords.
+
+
+
+
+
+False information spread deliberately is..|Disinformation|Primary information|A quotation
+
+Misuse of computers and networks for crimes is..|Cybercrime|Internet addiction|Media literacy
+Too much internet use that disturbs daily life is..|Internet addiction|Identity theft|Cybercrime`,
+`Personal information: data about a person identifiable directly or indirectly.|Four basic items: name, address, date of birth, gender.|Personal identification codes: passport, licence, national ID numbers.|Special care-required info: race, creed, social status, medical history, criminal record.
+
+
+
+Personal data may be given without consent when..|it is needed to protect human life|used in an advertisement|a friend asks
+
+The right to stop others photographing your face is..|Image rights|Publicity rights|Copyright
+
+No service is offered without consent in the..|Prior approval system|Objection system|Formality principle`,
+`Industrial property: needs application and registration (Formality principle).|Copyright: starts when the work is created (Non-formality principle).
+
+
+
+
+
+
+
+`,
+`Fair use and protection of rights: the aim of copyright.|Quotation: using part of another work inside your own.
+
+
+
+A quoted part must be..|clearly marked, with its source|changed freely|the main part of your work
+
+NC means..|Non-commercial|Same terms|Credit
+ND means..|No derivatives|Non-commercial|Same terms
+SA means..|Same terms for adaptations|No derivatives|Credit`,
+`Confidentiality: only authorized people can access.|Integrity: data is not destroyed, altered or erased.|Availability: accessible whenever needed.
+
+Wrong data entered by mistake harms..|Integrity|Availability|Confidentiality
+
+A program disguised as a legitimate one is a..|Trojan horse|Worm|Adware`,
+`One-time password: changes regularly and is used once.|Two-factor: two different factor types.|Two-step: two steps of the same factor type.
+
+The best password rule is..|long, mixed and not reused|use your birthday|keep the initial password
+
+An IC card is..|Possession-based authentication|Biometric|Knowledge-based`,
+`Phishing: fake sites that steal PINs or account details.|Social engineering: exploiting human psychology or carelessness.|Skimming: copying card data to make a fake card.
+
+Stealing card data to make a counterfeit card is..|Skimming|Phishing|Dumpster diving
+
+Searching trash for secret information is..|Dumpster diving|Impersonation|Phishing
+The top level of a security policy is the..|Basic policy|Security standards|Implementation procedures`,
+`Analog: continuous quantity.|Digital: values taken at intervals and shown as numbers.
+
+A mercury thermometer is..|Analog|Digital|Binary
+Converting analog to digital is..|A/D conversion|D/A conversion|Encryption`,
+`Bit: the smallest unit (0 or 1).|Byte: 8 bits.|n bits represent 2 to the power n values.
+
+
+
+Binary 1101 in decimal is..|13|11|14`,
+`Hexadecimal: digits 0-9 and A-F. One hex digit = 4 bits.
+
+Binary 1010 in hexadecimal is..|A|B|C
+Hexadecimal 2F in decimal is..|47|32|215`,
+`Character code: a number assigned to each character.
+
+The code covering the world's languages is..|Unicode|ASCII|RGB
+Garbled text happens when..|encoding and decoding do not match|the font is small|a photo is compressed`,
+`Binary addition: 1 + 1 = 10 (carry 1).
+
+Binary 1 + 1 =|10|2|11
+Binary 101 + 011 =|1000|111|1010
+Binary 1010 - 0011 =|0111|1000|0101`,
+`Two's complement: invert every bit, then add 1.
+
+`,
+`Pixel: the smallest unit of a digital image.|RGB: additive color. CMY: subtractive color.
+
+
+
+Size of a 100 x 100 image with 24-bit color is..|30,000 B|240,000 B|10,000 B`,
+`Information design: organizing data creatively to suit its purpose.|Universal design: designed for all people.
+
+A simple picture symbol without words is a..|Pictogram|Signifier|Pixel
+
+An interface based on typed commands is..|CUI|GUI|UX
+Design for all people is..|Universal design|Abstraction|Structuring`,
+`CPU: control unit plus arithmetic and logic unit.|RAM: loses data when power is off.
+
+
+
+`,
+`OS: system software managing the computer.|Compiler translates the whole program; interpreter works line by line.
+
+Linux is..|open-source software|closed-source software|an application driver
+Software that lets the OS control a device is a..|Driver|Compiler|Utility
+
+Translating and running line by line is done by an..|Interpreter|Compiler|Driver
++The CPU directly understands machine language`,
+`AND: 1 only if both are 1.|OR: 1 if any is 1.|NOT: inverts.
+
+
+
+`];
+L.forEach((l,i)=>{const[d,...b]=EN[i].split('\n\n');l.s.forEach((s,k)=>s[2]=(b[k]||'').split('\n').filter(Boolean));
+ l.s.push(['📘 التعريفات بالإنجليزي',`<ul dir="ltr">${d.split('|').map(x=>`<li><b>${x.split(':')[0]}</b>:${x.slice(x.indexOf(':')+1)}</li>`).join('')}</ul>`,[]])});
+L[2].s[0][1]+='<br><b>حسب كتاب الوزارة:</b> الأساسيات الأربعة هي الاسم والعنوان وتاريخ الميلاد والنوع، وفيه أكواد تعريف شخصية، ومعلومات تحتاج عناية خاصة.';
+L[2].s[1][1]='القانون اسمه في الكتاب <bdi>Act on the Protection of Personal Information</bdi>. مينفعش تدي بيانات حد لطرف تالت من غير موافقته، إلا: بناء على قانون، أو للأمن القومي والمصلحة العامة، أو لحماية حياة أو جسم أو ممتلكات، أو للصحة العامة ونمو الأطفال، أو للتعاون مع الجهات الحكومية.';
+X.length=0;
+N('٣','٤','🔐','التشفير وحماية الشبكة',[['التشفير والحماية','<ul><li><b>Encryption</b>: تحويل النص العادي (plaintext) لنص مشفر (cipher text) محدش يقراه.</li><li><b>HTTPS</b>: نسخة HTTP المشفرة.</li><li><b>DoS</b>: إغراق سيرفر بطلبات من جهاز واحد عشان يقع. <b>DDoS</b>: من أجهزة كتير.</li><li><b>Backup</b>: نسخة احتياطية ترجعلك بياناتك.</li><li><b>Least Privilege</b>: كل واحد ياخد أقل صلاحيات تكفي شغله.</li></ul>',['HTTPS differs from HTTP because it..|encrypts the data|is always faster|works without internet','A DDoS attack comes from..|many devices|one device only|a printer','+A backup helps recover data after an attack']],['📘 التعريفات بالإنجليزي','<ul dir="ltr"><li><b>Encryption</b>: converting plaintext into cipher text.</li><li><b>Backup</b>: a copy of data kept for recovery.</li></ul>',[]]]);
+function widgets(){document.querySelectorAll('[data-w]').forEach(d=>{const k=d.dataset.w;d.className='w';
+ if(k=='pass'){d.innerHTML='<input class="t" placeholder="باسورد تجريبي مش الحقيقي"><div class="bar"><i style="width:0"></i></div><p></p>';d.firstChild.oninput=e=>{const v=e.target.value,s=[v.length>=12,/[a-z]/.test(v)&&/[A-Z]/.test(v),/\d/.test(v),/[^a-zA-Z0-9]/.test(v)].filter(Boolean).length;d.querySelector('i').style.width=s*25+'%';d.lastChild.textContent=['ضعيف جدا','ضعيف','متوسط','كويس','قوي 💪'][s]}}
+ if(k=='char'){d.innerHTML='<input class="t" maxlength="1" placeholder="اكتبي حرف"><p></p>';d.firstChild.oninput=e=>{const c=e.target.value.codePointAt(0);d.lastChild.textContent=c?'الكود: '+c+' | ثنائي: '+c.toString(2):''}}
+ if(k=='bits'||k=='gate'){const a=k=='bits'?[0,0,0,0,0,0,0,0]:[0,0];d.innerHTML='<div class="bits" dir="ltr"></div><p dir="ltr"></p>';const show=()=>{const n=parseInt(a.join(''),2);d.lastChild.textContent=k=='bits'?`Decimal ${n} | Hex ${n.toString(16).toUpperCase()}`:`AND=${a[0]&a[1]} | OR=${a[0]|a[1]} | NOT A=${1-a[0]} | S=${a[0]^a[1]} C=${a[0]&a[1]}`};
+  a.forEach((_,i)=>{const b=document.createElement('button');b.textContent=0;b.onclick=()=>{a[i]^=1;b.textContent=a[i];b.classList.toggle('on',!!a[i]);show()};d.firstChild.append(b)});show()}})}
+const _lesson=lesson;lesson=i=>{_lesson(i);widgets();scrollTo(0,0)};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let xp=0,combo=0;try{xp=+localStorage.jxp||0}catch(e){}
+const h1=document.querySelector('h1');h1.insertAdjacentHTML('beforebegin',`<div class="hero"><svg class="rb" viewBox="0 0 140 160" aria-hidden="true"><defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".6" stop-color="#d9d4ff"/><stop offset="1" stop-color="#8d7fe0"/></linearGradient><radialGradient id="o"><stop stop-color="#fff"/><stop offset=".4" stop-color="#4ff0cb"/><stop offset="1" stop-color="#4ff0cb" stop-opacity="0"/></radialGradient></defs><ellipse cx="70" cy="150" rx="38" ry="6" fill="#0006"/><path d="M70 30V16" stroke="url(#m)" stroke-width="4"/><circle cx="70" cy="13" r="11" fill="url(#o)"/><rect x="12" y="52" width="14" height="28" rx="7" fill="url(#m)"/><rect x="114" y="52" width="14" height="28" rx="7" fill="url(#m)"/><rect x="21" y="27" width="98" height="78" rx="36" fill="url(#m)"/><rect x="32" y="44" width="76" height="45" rx="22" fill="#0d0930"/><rect class="eye" x="49" y="57" width="11" height="17" rx="5.5" fill="#4ff0cb"/><rect class="eye" x="80" y="57" width="11" height="17" rx="5.5" fill="#4ff0cb"/><path d="M63 79q7 5 14 0" stroke="#4ff0cb" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M45 110h50q4 34-25 34t-25-34z" fill="url(#m)"/><circle cx="70" cy="124" r="11" fill="url(#o)"/><ellipse cx="30" cy="122" rx="9" ry="15" fill="url(#m)" transform="rotate(25 30 122)"/><ellipse cx="110" cy="122" rx="9" ry="15" fill="url(#m)" transform="rotate(-25 110 122)"/></svg><div><h1>أهلاً يا جوري</h1><div class="say"></div></div></div>`);h1.remove();
+const bot=document.querySelector('.rb'),say=m=>{const s=document.querySelector('.say');s.textContent=m;s.style.animation='none';s.offsetWidth;s.style.animation=''};
+document.querySelector('nav').insertAdjacentHTML('beforeend','<div class="hud"><span id="xp"></span><span id="cb"></span></div>');
+const hud=()=>{document.getElementById('xp').textContent='💎 '+xp+' نقطة';document.getElementById('cb').textContent=combo>1?'🔥 '+combo+' ورا بعض':''};
+const jump=()=>{bot.classList.remove('yay');bot.getBoundingClientRect();bot.classList.add('yay')};
+function burst(x,y,n){if(still)return;for(let i=0;i<n;i++){const p=document.createElement('i');p.className='bit';p.style.cssText=`left:${x}px;top:${y}px;background:hsl(${Math.random()*360} 90% 60%)`;document.body.append(p);const a=Math.random()*6.3,r=60+Math.random()*130;p.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+120}px) rotate(${r*5}deg)`,opacity:0}],{duration:900+Math.random()*600,easing:'cubic-bezier(.1,.7,.5,1)'}).onfinish=()=>p.remove()}}
+bot.onclick=()=>{jump();say(['يلا يا بطلة!','درس كمان وتبقي وحش','ركزي في التعريفات الإنجليزي','خدي بريك صغير وارجعي'][Math.random()*4|0])};
+document.addEventListener('click',e=>{const b=e.target.closest('.q button');if(!b)return;
+ if(b.classList.contains('ok')&&!b.parentNode.dataset.x){b.parentNode.dataset.x=1;combo++;xp+=10;try{localStorage.jxp=xp}catch(_){}burst(e.clientX,e.clientY,28);jump();say(combo>2?'إيه الحلاوة دي! 🔥':'صح! كملي ✨');
+  const p=document.createElement('b');p.className='plus';p.textContent='+10';p.style.cssText=`left:${e.clientX}px;top:${e.clientY-30}px`;document.body.append(p);if(still)p.remove();else p.animate([{opacity:1},{opacity:0,transform:'translateY(-70px)'}],900).onfinish=()=>p.remove()}
+ else if(b.classList.contains('no')){combo=0;say('ولا يهمك، جربي تاني 💪')}hud()});
+new MutationObserver(()=>{const v=document.getElementById('v');[...v.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,10)));v.querySelectorAll('.map>*').forEach((c,i)=>c.style.setProperty('--i',Math.min(i,12)));
+ const r=v.querySelector('.box .bar+p+ul');if(r&&!r.parentNode.classList.contains('result')){r.parentNode.classList.add('result');jump();say('خلصتي الامتحان 👏');burst(innerWidth/2,innerHeight/3,90)}}).observe(document.getElementById('v'),{childList:true});
+const c=document.createElement('canvas');c.id='fx';document.body.prepend(c);const g=c.getContext('2d');
+const P=Array.from({length:34},()=>({x:Math.random(),y:Math.random(),s:12+Math.random()*16,v:.0004+Math.random()*.001,t:['0','1','{ }','✦','</>'][Math.random()*5|0]}));
+(function draw(){if(c.width!=innerWidth||c.height!=innerHeight){c.width=innerWidth;c.height=innerHeight}g.clearRect(0,0,c.width,c.height);g.fillStyle='#8b5cf6';P.forEach(p=>{p.y-=p.v;if(p.y<-.05)p.y=1.05;g.beginPath();g.arc(p.x*c.width,p.y*c.height,p.s/14,0,7);g.fill()});if(!still)requestAnimationFrame(draw)})();
+say('أنا Revè، اختاري درس وأنا هشرحلك 🚀');hud();
+const WHY=[
+``,
+`كدب متعمد اسمه Disinformation|جريمة بالكمبيوتر أو الشبكة|لما النت يعطل حياتك يبقى إدمان`,
+`إنقاذ حياة حد من الاستثناءات|Image حقك في وشك وصورتك|Prior يعني قبل: وافقي الأول`,
+``,
+`لازم يبان إنه منقول ومن مين|NC: ممنوع تكسبي منه|ND: ممنوع تعدلي|SA: انشري المعدل بنفس الرخصة`,
+`المعلومة بقت غلط: Integrity|حصان طروادة متنكر`,
+`طويل ومتنوع ومش مكرر|الكارت حاجة معاكي: حيازة`,
+`Skimming سحب بيانات الكارت|Dumpster يعني صندوق زبالة|السياسة الأساسية فوق، وتحتها المعايير ثم الإجراءات`,
+`الزئبق بيتحرك باستمرار|من A لـ D اسمها A/D`,
+`8+4+0+1 = 13`,
+`العشرة اسمها A|2×16 + 15 = 47`,
+`Unicode لكل لغات العالم|لو الفك غير الترميز الحروف تتلخبط`,
+`واحد وواحد = 10 بالثنائي|5 + 3 = 8 يعني 1000|10 − 3 = 7 يعني 0111`,
+``,
+`100×100×24÷8 = 30000`,
+`صورة رمزية تتفهم من غير كلام|CUI أوامر بتتكتب|Universal يعني للكل`,
+``,
+`Linux كوده متاح للكل|الدرايفر هو المترجم بين النظام والجهاز|Interpreter سطر سطر|المعالج مبيفهمش غير 0 و1`,
+``];
+const E={};L.forEach((l,i)=>{const w=(WHY[i]||'').split('|').filter(Boolean);let k=0;l.s.forEach(s=>s[2].forEach(q=>E[q]=w[k++]))});
+const H34=['S يعني Secure','D الأولى يعني Distributed: موزع','النسخة الاحتياطية بترجع اللي ضاع'];L[19].s[0][2].forEach((q,k)=>E[q]=H34[k]);
+const AS={
+0:`+Data are raw facts represented by numbers, letters, or symbols.~دي تعريف البيانات
+-One of the characteristics of information is that it disappears completely after it is propagation on the Internet.~الاستمرارية
++Secondary information is obtained from a third party such as books and newspapers.~طرف تالت = ثانوية
+Which of the following represents "information"?|Something that holds meaning or value to the recipient.|Raw facts.|Unintelligible symbols.|Just numbers.~المعلومة ليها معنى
+Knowledge means:|Analyzing and systematized information to solve problems.|Copying information.|Raw data.|Rumors.~معلومات متنظمة تحل مشكلة
+Which of the following is considered a source of primary information?|A personal experience report.|A textbook.|A daily newspaper.|A television program.~من تجربتك إنتي
++Examples of Expression media include: texts, images, and videos.~وسائط تعبير
++Media culture means the ability to accurately interpret information from the media.~تفهمي الإعلام صح
+Propagation/ Transmission media include:|Television and radio|DVDs|Texts and images|Cloud storage~بتنقل للناس
++Information is characterized by the property of "Persistence", meaning that once it is created and published, it cannot be completely erased.~الاستمرارية`,
+1:`+Information ethics includes respecting copyright and privacy.~حقوق وخصوصية
+Which of the following is an infringement of information ethics?|Posting copyrighted images without permission|Verifying sources|Respecting privacy|Not engaging in cyberbullying.~من غير إذن
+Which of the following is considered identity theft?|Impersonating someone else to steal accounts.|Sharing a video.|Using a phone while walking.|Spreading a rumor.~انتحال شخصية
++Internet addiction and using the smartphone while walking are problems associated with smartphones.~الاتنين من مشاكل الموبايل
++"Geotagging" is defined as information that includes latitude and longitude embedded in photos and videos taken with smartphones.~مكان الصورة
+Which of the following problems that occur with smartphones and social media is defined as someone pretending to be another person or organization to steal identities or passwords?|Identity theft|Media literacy|Internet addiction|Cybercrime~سرقة هوية`,
+2:`+Special Care-Required Personal Information includes race, religion, and medical history.~محتاجة عناية خاصة
++The privacy policy in companies aims to clarify how customer data is collected and protected.~بتوضح الجمع والحماية
+Which of the following is considered Basic Items?|Date of birth.|National ID number.|Iris scan.|Health status.~اسم وعنوان وميلاد ونوع
+The license obtained by companies from the regulatory authority to ensure their compliance with data protection:|Personal Data Protection Center License.|Objection System.|Privacy Policy.|Prior Approval System.~ترخيص من المركز`,
+3:`Which of the following rights protects the economic interests of celebrities?|Publicity rights.|Right to privacy.|Image rights.|Copyright.~الفلوس = Publicity
++Intellectual property rights are divided into industrial property rights and copyrights.~صناعية ومؤلف
+The legal protection period for patents rights is:|20 years|7 years|10 years|50 years~البراءة ٢٠
++Copyright takes effect automatically upon the creation of the work and does not require formal registration.~من غير تسجيل
++Industrial property rights include patents rights and trademarks.~الاتنين صناعية
++"Publicity Rights" aim to protect the economic interests of celebrities and others in exploiting their images or reputation for commercial or advertising purposes.~استغلال تجاري
+What is the protection period for "Patent Rights," which protect new technical inventions capable of industrial application?|20 years from the date of filing|7 years from the date of filing|10 years from the date of registration|50 years after the death of the author~٢٠ من التقديم`,
+4:`The primary purpose of copyright is to:|Ensure fair use and legal protection of rights.|Prevent all forms of citation.|Allow infringement of intellectual property.|Restrict work usage strictly to commercial purposes.~استخدام عادل وحماية
+Which Creative Commons license permits using the work provided that the original author is credited?|(BY) Attribution|(NC) Non-Commercial|(ND) No Derivatives|(SA) Same term for adaptations~BY = انسبيه لصاحبه
++"Quotation" is considered a legitimate use of part of a copyrighted work within your work when specific requirements are met.~بشروط
+Which of the following cases is an exception where copying a protected work is permitted without prior permission from the copyright holder?|Copying within educational institutions without disrupting fair use|Reselling commercial copies for profit|Publishing a full movie on a public website|Impersonating the original author~التعليم استثناء`,
+5:`+Core elements of information security include Confidentiality, Integrity, and Availability.~CIA
+Which type of malware replicates itself and spreads autonomously across the internet?|Worm|Trojan Horse|Spyware|Ransomware~الدودة بتنسخ نفسها
+-Ransomware is used to protect data and prevent unexpected file loss.~دي برمجية فدية
+Which of the following threats collects personal information without the user's knowledge?|Spyware|Ransomware|Viruses|Trojan Horse~Spy يعني جاسوس
+-Ransomware can be used as a safe method to run trusted software on a computer~ضارة`,
+6:`Which of the following technologies applies the principle of "something you know and something you have" to enhance account security?|Two-Factor Authentication 2FA|Antivirus Software|Firewall|Symmetric Encryption System~عاملين مختلفين
+The device that acts as a security barrier to monitor and filter incoming and outgoing network traffic is called:|Firewall|Cloud Server|Switch|Central Processing Unit (CPU)~حيطة على باب الشبكة
++A "One-Time Password" changes at regular intervals and can only be used once.~مرة واحدة
++A "Firewall" is a system installed at network entry points to prevent unauthorized access from the outside and prevent data leaks from the inside.~على مدخل الشبكة`,
+7:`-Phishing attacks always rely on exploiting software vulnerabilities in operating systems without interacting with the user.~بيضحك على المستخدم
+The scam in which clicking on a URL link on a website or in an email automatically results in a message claiming that a contract has been concluded and demanding payment is called:|One-click fraud|Symmetric encryption|Two-factor authentication|Digital abstraction~ضغطة واحدة
+When someone peeks at another person's screen or keyboard to steal passwords or PIN codes, this method is known as:|Shoulder surfing|Dumpster diving|Skimming|Fraudulent billing~من فوق الكتف`,
+8:`-Converting analog images to digital requires representing them in the form of continuous, uninterrupted signals.~الرقمي منفصل`,
+9:`+The binary system relies on the digits 0 and 1 because the computer's electronic circuits understand electrical states represented by the presence or absence of voltage.~فيه جهد أو لأ
+Which of the following units is equivalent to 1024 Megabytes (MB)?|GB|KB|TB|Byte~بعد الميجا جيجا
+-Increasing the number of bits used to represent data decreases the number of available encoding possibilities.~بيزيد: 2 أس n
+The smallest unit of data measurement inside a computer that holds the value 0 or 1 is:|Bit|Byte|Kilobyte (KB)|Megabyte (MB)~البت
+The correct ascending order of data measurement units is:|Bit < Byte < KB < MB < GB < TB|Byte < Bit < KB < GB < MB < TB|TB < GB < MB < KB < Byte < Bit|KB < MB < Byte < Bit < GB < TB~من الصغير للكبير
+The number of character types that can be represented by 2 Bytes is:|65,536|256|1,024|32,768~2 أس 16`,
+10:`The hexadecimal digit corresponding to the binary number 1110 is:|E|C|D|F~14 = E
++The hexadecimal system uses numbers from (0 to 9) in addition to the alphabet letters from (A to F) to represent numbers.~١٦ رمز`,
+11:`Which of the following accommodates writing systems for countries around the world?|Unicode|ASCII|Font|Character Code~لغات العالم
+The hexadecimal character code for A, according to the character code table, is:|41|4A|A1|14~A = 65 = 41
+Which of the following represents the shape data of characters corresponding to character codes?|Font|ASCII|Unicode|Encoding~الشكل = خط
+The number of character types that can be represented using 1 Byte, without using special techniques, is:|256|64|128|512~2 أس 8
+Which of the following is limited to English alphanumeric characters, symbols, and control characters?|ASCII|Unicode|Font|Encoding~إنجليزي بس
+The hexadecimal character code for K is:|4B|4A|4C|4D~J=4A وبعدها K
+What is the term used for converting a text string into character codes?|Encoding|Decoding|Font|Corruption~ترميز
+Which of the following represents the rule for how characters and symbols are represented in binary or hexadecimal?|Character Code System|Font|Character Corruption|Byte~نظام الأكواد
+The character encoding system that is limited to representing English letters, numbers, symbols, and control characters only and does not support other languages is:|ASCII system|Hexadecimal system|Digital signature system|Logical gate~ASCII`,
+12:`In binary addition, what is the result of adding the two binary numbers (1001) + (0101)?|(1110)|(1010)|(1100)|(1111)~9+5=14`,
+13:`+The One's Complement is obtained by inverting all binary digits, changing every (0) to (1) and every (1) to (0).~اقلبي بس
+When finding the Two's Complement of the binary number (0101), the correct result is:|(1011)|(1010)|(1100)|(0101)~اقلبي وزودي 1
++To find the two's complement of a given number, we first find the one's complement and then add the value (1) to the least significant bit.~قلب + 1
+The one's complement of the binary number (1100) is:|(0011)|(0100)|(1011)|(0000)~اقلبي بس
+-When subtracting two binary numbers using the two's complement, the appearance of an extra bit on the far left always indicates an error in the calculation.~بنهملها
+If we have the binary number (1001), then its two's complement is equivalent to:|(0111)|(0110)|(1000)|(0101)~0110 + 1
++The subtraction of binary numbers can be accomplished by adding the minuend to the two's complement of the subtrahend.~طرح بالجمع
+If we want to find the two's complement of the number (1010), the first step depends on obtaining:|The one's complement (0101)|The binary multiple of the number|The inverse of the absolute sign|The value of binary zero~القلب الأول
++The one's complement of the number (0000) is the number (1111).~اقلبي
+The two's complement of the binary number (0010) is equal to:|(1110)|(1101)|(1111)|(0010)~1101 + 1
+What is the Two's Complement of the binary number (0101)?|(1011)|(1010)|(0110)|(1100)~1010 + 1`,
+14:`-As the number of pixels in an image increases, its overall resolution and clarity decrease.~بتزيد
+The process in which an image is divided into a grid of dots and small squares is called:|Image digitization|Digital compression|Text encryption|Audio processing~رقمنة
++Single-color (black and white) images require fewer bits per pixel compared to full-color (True Color) images.~ألوان أقل
+The color system that relies on a mixture of colors (red, green, and blue) to generate digital colors is symbolized by:|RGB|CMYK|RAW|PDF~أول حروف الألوان
++Color printers rely on "Subtractive color mixing" by combining the primary pigment colors, which are cyan, magenta, and yellow.~طابعة = طرحي`,
+15:`The primary goal of the data design process in modern systems is:|Organizing and arranging data for easy access and processing|Unnecessarily increasing storage space|Slowing down software response speed|Permanently deleting data after it is entered~تنظيم
++Good data design directly helps in reducing the possibility of inconsistency or conflict in the entered data.~تعارض أقل
+One of the most important pillars of effective data design is avoiding:|Unnecessary data duplication|Organizing tables|Linking fields to each other|Accurately defining data types~التكرار
+The correct first step when wanting to design a data structure for any new application is:|Analyzing and understanding the data and information requirements|Randomly deleting all previous data|Randomly choosing a programming language|Printing the system's outputs immediately~التحليل الأول
+-There is no connection between the quality of data design and the performance efficiency of the software system.~فيه علاقة`,
+16:`+The CPU is considered the 'brain' of the computer and is responsible for carrying out all the arithmetic and logical operations.~مخ الجهاز
+The main electronic component on the motherboard responsible for processing data and directing operations inside the computer is:|Central Processing Unit (CPU)|Secondary memory unit|Optical input unit|Serial communication ports~المعالج
++Random Access Memory (RAM) loses all its contents and data as soon as the power supply is cut off or the device is turned off.~مؤقتة
+The memory that is permanent and contains the basic instructions needed to start up and boot the computer (BIOS) is:|Read-Only Memory (ROM)|Random Access Memory (RAM)|Cache Memory|Dynamic RAM (DRAM)~ROM دايمة
+-The screen and speakers are classified as basic input units responsible for entering text commands into the computer.~دول إخراج
+The "Keyboard" and "Mouse" are considered hardware components available for the computer and fall under the category of:|Input units|Output units|Processing units|Cloud storage units~إدخال
++The hard disk (Hard Disk) and solid-state drives (SSD) are used to store data and software permanently, even after the device is turned off.~تخزين دايم
+The unit responsible for performing arithmetic operations (like addition and subtraction) and logical operations (like comparison) inside the processor is:|Arithmetic and Logic Unit (ALU)|Control Unit|Cache Memory|Input and Output Unit~ALU
++The Control Unit is responsible for managing and directing the flow of operations inside the processor and coordinating between the different units.~التحكم
+Examples of secondary storage units that rely on fast electronic chip technology and do not have moving mechanical parts:|Solid-state drives (SSD)|Old floppy disks|Cables|Mechanical keyboard~SSD شرايح
++The Control Unit executes instructions and issues commands to the rest of the computer units.~بيدي الأوامر
+Which of the following Interfaces is a communication standard that allows the transmission of video, audio, and other data over a single cable?|HDMI|USB|Ethernet|RAM~صورة وصوت`,
+18:`+The logical AND gate outputs a value of (1) only when all inputs are equal to (1).~الاتنين
+The logic circuit that outputs the opposite result of the input (the inverter circuit) is called the:|NOT gate|AND gate|OR gate|Half-adder circuit~بتعكس
+-The logical OR gate outputs a value of (0) if one of the inputs is equal to (1) and the other input is equal to (0).~يكفيها واحد
+If the inputs of an AND gate are (A = 1) and (B = 0), then the value of the output (X) is equal to:|0|1|10|Undefined~لازم الاتنين
++In computers, the number (1) is processed as a true value and the number (0) as a false value.~1 صح
+The logic circuit that outputs (1) if there is at least one input equal to (1) is the:|OR gate|NOT gate|AND gate|Inverter gate~واحد يكفي
++The only case in which an OR gate outputs a value of (0) is when all inputs are equal to (0)~الكل أصفار
+When passing the output of an OR gate whose inputs are (A = 1, B = 0) into a NOT gate, the value of the final output is equal to:|0|1|2|10~OR=1 وNOT تعكسه
++The half-adder circuit consists of AND, OR, and NOT gates to add single-bit binary numbers.~التلاتة
+The logic circuit that takes into account the carry from the lower bit and the carry to the higher bit is called:|Full-adder circuit|Half-adder circuit|NOT gate|AND gate~الكامل
+-The half-adder circuit contains three inputs (A, B, Cin) and two outputs (S, Cout).~مدخلين بس
+In a half-adder circuit, when input (A = 0) and input (B = 1), the values of the two outputs (S) and (C) are:|S = 1, C = 0|S = 0, C = 0|S = 0, C = 1|S = 1, C = 1~0+1=01
++In a half-adder circuit, when inputting (A = 0) and (B = 0), the value of both the sum output (S) and the carry output (C) is equal to zero (0).~صفر وصفر
+The number of inputs in a "Full adder circuit" is:|Three inputs (A, B, Cin)|One input|Two inputs (A, B)|Four inputs~تلاتة
++The half-adder circuit is used to add single-bit binary numbers without a previous carry (Cin).~من غير Cin
+In a full adder circuit, if the three inputs are (A = 1, B = 1, Cin = 1), the values of the two outputs (S) and (Cout) are:|S = 1, Cout = 1|S = 0, Cout = 1|S = 1, Cout = 0|S = 0, Cout = 0~3 = 11
++The symbol (C) in the half-adder circuit represents the carry value resulting from the binary addition process.~C = Carry
+In a full-adder circuit, if the input values are (A = 1, B = 0, Cin = 1), the values of the sum (S) and carry-out (Cout) are:|S = 0, Cout = 1|S = 1, Cout = 0|S = 1, Cout = 1|S = 0, Cout = 0~2 = 10
+In logic circuits, which of the following statements correctly describes the operation of the OR gate and the AND gate?|The OR gate outputs a value of 1 if there is at least one input equal to 1.|The OR gate outputs a value of 1 only when all inputs are equal to 1.|The AND gate outputs a value of 1 if only one of the two inputs is equal to 1.|The AND gate always outputs the opposite result of the input.~OR يكفيها واحد
++A Half adder circuit represents the addition of single-digit numbers and consists of OR, AND, and NOT gates.~التلاتة`,
+19:`+Data encryption means converting data into unreadable symbols to protect it from unauthorized viewing during transmission~تشفير`
+};
+for(const i in AS){const qs=AS[i].split('\n').map(x=>{const[q,h]=x.split('~');E[q]=h;return q});L[i].s.push(['📝 من تقييمات الوزارة','أسئلة التقييمات الأسبوعية بنصها.',qs])}
+const FACE='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="4" r="3" fill="#ffd84d"/><rect x="3" y="7" width="34" height="30" rx="12" fill="#6c3bff"/><rect x="8" y="14" width="24" height="15" rx="7" fill="#160d40"/><circle cx="15" cy="21" r="3" fill="#5ff5d0"/><circle cx="25" cy="21" r="3" fill="#5ff5d0"/></svg>';
+function talk(html){const t=document.createElement('div');t.className='rv';t.dir='rtl';t.innerHTML=FACE+'<div><small>Revè AI</small><div></div></div>';t.lastChild.lastChild.innerHTML=html;return t}
+function answer(d,ok){d.querySelector('.rv.a')?.remove();const t=talk('<span class="dots">● ● ●</span>');t.classList.add('a');d.append(t);
+ setTimeout(()=>{t.lastChild.lastChild.textContent=(ok?'صح يا جوري! ':'لأ مش دي، خدي تلميح: ')+(E[d.s]||'');
+  if(ok){let n=d.nextElementSibling;if(n&&n.classList.contains('wait')){n.classList.remove('wait');n.scrollIntoView({behavior:'smooth',block:'center'})}}},still?0:600)}
+const _l2=lesson;lesson=i=>{_l2(i);document.querySelectorAll('#v details>div').forEach(box=>{const qs=[...box.querySelectorAll(':scope>.q')],t=talk('');const body=t.lastChild.lastChild;
+ while(box.firstChild&&box.firstChild!==qs[0])body.append(box.firstChild);box.prepend(t);qs.slice(1).forEach(q=>q.classList.add('wait'))})};
+document.addEventListener('click',e=>{const b=e.target.closest('details .q button');if(b)answer(b.parentNode,b.classList.contains('ok'))});
+// ===== المتابعة عن طريق Firestore =====
+let db=null,cur=0;
+try{if(window.firebase&&!FB.apiKey.startsWith('PUT')){firebase.initializeApp(FB);db=firebase.firestore()}}catch(e){console.error(e)}
+const key=s=>'q'+[...s].reduce((h,c)=>(h*31+c.codePointAt(0))>>>0,7).toString(36);
+const send=o=>db&&db.doc('gouri/progress').set({...o,lastSeen:Date.now()},{merge:true}).catch(console.error);
+const note=t=>send({log:firebase.firestore.FieldValue.arrayUnion({at:Date.now(),t})});
+const qText=s=>'+-'.includes(s[0])?s.slice(1):s.split('|')[0];
+const _l3=lesson;lesson=i=>{cur=i;_l3(i);if(db)note('فتحت درس: '+L[i].t)};
+document.addEventListener('click',e=>{const b=e.target.closest('details .q button');if(!b||!db)return;const d=b.parentNode;if(d.dataset.solved)return;
+ const ok=b.classList.contains('ok'),k=key(d.s),F=firebase.firestore.FieldValue;d.dataset.n=+(d.dataset.n||0)+1;
+ const a={tries:F.increment(1),at:Date.now(),solved:ok};
+ if(ok){d.dataset.solved=1}else a.wrong=F.arrayUnion(b.textContent);
+ if(d.dataset.n==1)a.lastFirst=ok;
+ send({answers:{[k]:a},done:{...done}})});
+window.trackExam=(score,total,wrong)=>{if(db){send({exams:firebase.firestore.FieldValue.arrayUnion({at:Date.now(),score,total,wrong})});note(`سلمت امتحان: ${score} من ${total}`)}};
+if(db){db.doc('gouri/catalog').set({lessons:L.map(l=>({t:l.t,u:l.u,q:l.s.flatMap(s=>s[2]).map(s=>({k:key(s),q:qText(s),c:'+-'.includes(s[0])?(s[0]=='+'?'True':'False'):s.split('|')[1]}))}))}).catch(console.error);
+ db.doc('gouri/progress').onSnapshot(s=>{const d=s.data()||{};let seen=0;try{seen=+localStorage.jr||0}catch(e){}
+  if(d.resetAt&&d.resetAt!=seen){try{localStorage.jr=d.resetAt;localStorage.jq=JSON.stringify(d.done||{});if(d.resetXp)localStorage.jxp=0}catch(e){return}location.reload();return}
+  Object.assign(done,d.done||{})},console.error)}
+home();
+</script>
+</body>
+</html>

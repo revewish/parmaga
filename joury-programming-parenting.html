@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>متابعة جوري</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f8,#0e1116);--card:light-dark(#fff,#171b22);--line:light-dark(#e3e7ec,#272d37);--ink:light-dark(#17202e,#e8ecf2);--mut:light-dark(#647084,#97a1b2);--a:light-dark(#1d5fa8,#6aaeff);--ok:light-dark(#147a4b,#55d69a);--mid:light-dark(#a86208,#f0b550);--no:light-dark(#c02f4c,#ff8095)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 'IBM Plex Sans Arabic',sans-serif}main{max-width:760px;margin:auto;padding:20px 16px 48px}
+h1{font-size:22px;margin:0 0 16px;user-select:none}h2{font-size:15px;margin:28px 0 10px}
+.panel,.list,.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px}.panel{padding:18px}.panel strong{font-size:38px;line-height:1.2}.mut,small{color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.kpi{padding:12px}.kpi b{display:block;font-size:22px}.kpi span{color:var(--mut);font-size:12px}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--a)}
+.list>*{border-top:1px solid var(--line);padding:12px 14px}.list>:first-child{border:0}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.tag{font-size:12px;padding:1px 10px;border-radius:99px;border:1px solid currentColor;white-space:nowrap;color:var(--mut)}.tag.ok{color:var(--ok)}.tag.mid{color:var(--mid)}
+.ok{color:var(--ok)}.no{color:var(--no)}summary{cursor:pointer;font-weight:700}summary .tag{margin-inline-start:8px}.q{border-top:1px solid var(--line);padding:10px 0;unicode-bidi:isolate}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:8px 0;cursor:pointer}button:hover{border-color:var(--no);color:var(--no)}:focus-visible{outline:2px solid var(--a)}
+</style></head><body><main><h1 id="h">متابعة جوري</h1><div id="v">جاري التحميل…</div></main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>window.FB={apiKey:"AIzaSyB6RrlPHK_VarcYCHO4b3LvwB0vOcVm5hk",authDomain:"programming-database-3c86e.firebaseapp.com",projectId:"programming-database-3c86e",storageBucket:"programming-database-3c86e.firebasestorage.app",messagingSenderId:"798282741599",appId:"1:798282741599:web:4d104ba6cf2e81b6d968ea"};</script>
+<script>
+const $=id=>document.getElementById(id),x=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),when=t=>t?new Date(t).toLocaleString('ar-EG'):'لسه';
+let C,P={},pro=false,taps=0,timer,db;
+$('h').onclick=()=>{clearTimeout(timer);timer=setTimeout(()=>taps=0,1500);if(++taps==7){taps=0;pro=!pro;draw()}};
+function stats(l,i){const a=P.answers||{},got=l.q.map(q=>a[q.k]).filter(Boolean),solved=got.filter(r=>r.solved).length;
+ return{got,solved,first:got.filter(r=>r.lastFirst).length,done:!!(P.done||{})[i]}}
+function draw(){if(!C){$('v').textContent='لسه مفيش بيانات. افتحوا موقع المذاكرة مرة الأول.';return}
+ const S=C.lessons.map(stats),n=S.filter(s=>s.done).length,tried=S.reduce((t,s)=>t+s.got.length,0),first=S.reduce((t,s)=>t+s.first,0),acc=tried?Math.round(first/tried*100):0,ex=P.exams||[],last=ex[ex.length-1];
+ const pc=Math.round(n/S.length*100),kpi=(v,t)=>`<div class="kpi"><b>${v}</b><span>${t}</span></div>`;
+ let h=`<div class="panel"><div class="row"><div><span class="mut">التقدم في المنهج</span><br><strong>${pc}%</strong></div><span class="mut">${n} من ${S.length} درس</span></div><div class="bar"><i style="width:${pc}%"></i></div><small>آخر دخول: ${when(P.lastSeen)}</small></div><div class="kpis">${kpi(tried?acc+'%':'—','صح من أول مرة')}${kpi(last?Math.round(last.score/last.total*100)+'%':'—','آخر امتحان')}${kpi(ex.length,'امتحانات اتسلمت')}</div>`;
+ const unit=l=>(l.u||'').split(' - ')[0],seen=[...new Set(C.lessons.map(unit))];
+ seen.forEach(u=>{h+=`<h2>${x(u)}</h2><div class="list">`;C.lessons.forEach((l,i)=>{if(unit(l)!==u)return;const s=S[i],w=s.done?100:Math.round(s.solved/(l.q.length||1)*100),state=s.done?'<span class="tag ok">خلصت</span>':s.got.length?'<span class="tag mid">بدأت</span>':'<span class="tag">لسه</span>';
+  if(!pro){h+=`<div><div class="row"><span>${x(l.t)}</span>${state}</div><div class="bar"><i style="width:${w}%"></i></div></div>`;return}
+  h+=`<details data-i="${i}"><summary>${x(l.t)} ${state} <small>${s.solved}/${l.q.length}</small></summary>`+l.q.map(q=>{const r=(P.answers||{})[q.k];return `<div class="q" dir="ltr">${x(q.q)}<br><span class="ok">✔ ${x(q.c)}</span><br>${!r?'<small>not answered</small>':`<small>tries: ${r.tries} | ${r.solved?'solved':'not solved'} | first try: ${r.lastFirst?'✔':'✘'} | ${when(r.at)}</small>`+(r.wrong?`<br><span class="no">wrong picks: ${r.wrong.map(x).join(' , ')}</span>`:'')}</div>`}).join('')+`<button onclick="resetLesson(${i})">تصفير الدرس وإعادته</button></details>`});h+='</div>'});
+ if(pro){const weak=C.lessons.map((l,i)=>({t:l.t,n:S[i].got.length-S[i].first})).filter(w=>w.n).sort((a,b)=>b.n-a.n).slice(0,5);
+  h+='<h2>أضعف الدروس</h2><div class="list">'+(weak.map(w=>`<div class="row"><span>${x(w.t)}</span><span class="no">${w.n} غلط من أول مرة</span></div>`).join('')||'<div class="mut">مفيش لسه</div>')+'</div>';
+  h+='<h2>الامتحانات</h2><div class="list">'+(ex.slice().reverse().map(e=>`<details><summary>${when(e.at)} — ${e.score}/${e.total}</summary>${(e.wrong||[]).map(w=>`<div class="q" dir="ltr">${x(w.q)}<br><span class="no">✘ ${x(w.a)}</span> | <span class="ok">✔ ${x(w.c)}</span></div>`).join('')}</details>`).join('')||'<div class="mut">مفيش لسه</div>')+'</div>';
+  h+='<h2>سجل النشاط</h2><div class="list">'+((P.log||[]).slice(-40).reverse().map(g=>`<div><small>${when(g.at)}</small><br>${x(g.t)}</div>`).join('')||'<div class="mut">مفيش لسه</div>')+'</div><button onclick="resetExams()">مسح الامتحانات</button> <button onclick="resetAll()">تصفير كل حاجة</button>'}
+ const open=[...document.querySelectorAll('details[data-i][open]')].map(d=>d.dataset.i);$('v').innerHTML=h;open.forEach(i=>{const d=document.querySelector(`details[data-i="${i}"]`);if(d)d.open=true})}
+const ref=()=>db.doc('gouri/progress'),del=()=>firebase.firestore.FieldValue.delete();
+function resetLesson(i){if(!confirm('تصفير الدرس ده؟'))return;const u={resetAt:Date.now(),resetXp:false,['done.'+i]:del()};C.lessons[i].q.forEach(q=>u['answers.'+q.k]=del());ref().update(u).catch(e=>alert(e.message))}
+function resetExams(){if(confirm('مسح كل الامتحانات؟'))ref().update({exams:del()}).catch(e=>alert(e.message))}
+function resetAll(){if(confirm('تصفير كل حاجة؟ مفيش رجوع.'))ref().set({resetAt:Date.now(),resetXp:true}).catch(e=>alert(e.message))}
+try{if(FB.apiKey.startsWith('PUT'))throw Error('بيانات Firebase ناقصة');firebase.initializeApp(FB);db=firebase.firestore();
+ const err=e=>$('v').textContent='خطأ: '+e.message;
+ db.doc('gouri/catalog').onSnapshot(s=>{C=s.data();draw()},err);ref().onSnapshot(s=>{P=s.data()||{};draw()},err)}catch(e){$('v').textContent=e.message}
+</script></body></html>
