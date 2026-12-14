@@ -478,5 +478,44 @@ if(db){db.doc('gouri/catalog').set({lessons:L.map(l=>({t:l.t,u:l.u,q:l.s.flatMap
   Object.assign(done,d.done||{})},console.error)}
 home();
 </script>
+<style id="cool">
+@property --p{syntax:'<number>';inherits:true;initial-value:0}@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.ring{transition:--p 1.2s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 10px var(--a))}
+.aur{position:fixed;inset:-20%;z-index:-1;pointer-events:none;filter:blur(70px);opacity:.45;background:radial-gradient(circle at 20% 25%,#7b4dff 0 14%,transparent 34%),radial-gradient(circle at 80% 35%,#00d6c2 0 12%,transparent 32%),radial-gradient(circle at 45% 80%,#ff4fa8 0 10%,transparent 30%);animation:aur 14s ease-in-out infinite alternate}@keyframes aur{to{transform:translate(8%,-6%) rotate(25deg) scale(1.15)}}
+.hero{position:relative;isolation:isolate;box-shadow:0 18px 50px -12px #6c3bff99}.hero::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:3px;background:conic-gradient(from var(--ang),#5ff5d0,#8b72ff,#ff6fb5,#ffd84d,#5ff5d0);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 5s linear infinite;pointer-events:none}@keyframes spin{to{--ang:360deg}}
+.map button>div,.box,details,.dash{position:relative;backdrop-filter:blur(10px);background-color:color-mix(in srgb,var(--card) 84%,transparent)}
+.map button>div{transition:transform .2s,box-shadow .2s;background-image:radial-gradient(180px at var(--mx,-200px) var(--my,-200px),#8b72ff40,transparent)}
+.map button:hover>div,.map button:active>div{transform:perspective(600px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.03);box-shadow:0 14px 34px -10px #6c3bffaa}
+.map .num{transition:transform .35s}.map button:hover .num{transform:rotate(-12deg) scale(1.18)}
+button{position:relative;overflow:hidden}.rip{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:currentColor;opacity:.3;pointer-events:none}
+.q button.ok{animation:win .6s}.q button.no{animation:shake .45s}@keyframes win{40%{transform:scale(1.05);box-shadow:0 0 28px var(--b)}}
+.snd{position:fixed;inset-inline-end:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;width:44px;height:44px;border-radius:50%;padding:0}
+.cf{position:fixed;width:9px;height:14px;z-index:40;pointer-events:none}
+.toast{position:fixed;top:40%;left:50%;translate:-50%;z-index:41;font:800 34px Alexandria,sans-serif;color:#fff;background:linear-gradient(120deg,#6c3bff,#ff4fa8);padding:14px 26px;border-radius:24px;white-space:nowrap;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.aur,.hero::after{animation:none}}
+</style>
+<script>
+(()=>{const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,v=document.getElementById('v');
+const au=document.createElement('div');au.className='aur';document.body.prepend(au);
+let mute=false,ac;try{mute=localStorage.jmute=='1'}catch(e){}
+const sb=document.createElement('button');sb.className='snd';sb.type='button';sb.setAttribute('aria-label','الصوت');const ic=()=>sb.textContent=mute?'🔇':'🔊';ic();
+sb.onclick=()=>{mute=!mute;try{localStorage.jmute=mute?'1':'0'}catch(e){}ic()};document.body.append(sb);
+const tone=(...f)=>{if(mute)return;try{ac=ac||new AudioContext();ac.resume();f.forEach((h,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type='triangle';o.frequency.value=h;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.2)})}catch(e){}};
+const party=t=>{tone(523,659,784,1047);const m=document.createElement('div');m.className='toast';m.textContent=t;document.body.append(m);
+ m.animate([{scale:0,rotate:'-12deg'},{scale:1.15,rotate:'3deg',offset:.2},{scale:1,rotate:'0deg',offset:.3},{scale:1,offset:.8},{scale:0}],2000).onfinish=()=>m.remove();if(calm)return;
+ for(let i=0;i<110;i++){const c=document.createElement('i');c.className='cf';c.style.cssText=`left:50%;top:45%;background:hsl(${Math.random()*360} 95% 62%)`;document.body.append(c);
+  const x=(Math.random()-.5)*innerWidth*1.3,y=-Math.random()*innerHeight*.5;
+  c.animate([{transform:'none'},{transform:`translate(${x*.7}px,${y}px) rotate(${Math.random()*600}deg)`,offset:.35},{transform:`translate(${x}px,${innerHeight*.7}px) rotate(${Math.random()*1400}deg)`,opacity:0}],{duration:1600+Math.random()*1200,easing:'cubic-bezier(.2,.6,.5,1)'}).onfinish=()=>c.remove()}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.closest('.pad'))tone(440+(+b.dataset.k||0)*45);
+ else if(b.closest('details .q'))b.classList.contains('ok')?tone(660,990):tone(220,165);
+ else tone(520);
+ if(calm)return;const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='rip';s.style.left=e.clientX-r.left+'px';s.style.top=e.clientY-r.top+'px';b.append(s);s.animate([{scale:0},{scale:16,opacity:0}],600).onfinish=()=>s.remove()},true);
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.map button>div');if(!c||calm)return;const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');c.style.setProperty('--ry',(x/r.width-.5)*8+'deg');c.style.setProperty('--rx',(.5-y/r.height)*10+'deg')});
+const ring=()=>{const r=v.querySelector('.ring');if(!r||r.dataset.a)return;r.dataset.a=1;const p=r.style.getPropertyValue('--p');r.style.setProperty('--p',0);r.getBoundingClientRect();requestAnimationFrame(()=>r.style.setProperty('--p',p))};
+new MutationObserver(ms=>{ring();ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType==1&&n.matches('.box')&&m.target===v&&n.querySelector('h3')&&!n.querySelector('.bar'))party('عاش يا جوري! 🎉')}));
+ const res=v.querySelector('.box .bar');if(res&&!res.dataset.a){res.dataset.a=1;party('خلصتي الامتحان 🏆')}}).observe(v,{childList:true,subtree:true});ring()})();
+</script>
 </body>
 </html>
